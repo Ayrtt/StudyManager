@@ -31,11 +31,27 @@ public class Subject {
         this.color = color;
     }
 
+    private boolean isTopicAlreadyAdded(Topic topic) {
+        return getTopics().stream()
+        .anyMatch(t -> t.getName()
+        .equals(topic.getName()));
+    }
+
     public void addTopic(Topic topic) {
-        topics.add(topic);
+        if (!isTopicAlreadyAdded(topic)) {
+            topics.add(topic);
+        }
+        else{
+            System.out.println("Topic already exists in the subject.");
+        }
     }
 
     public void removeTopic(Topic topic) {
-        topics.remove(topic);
+        if (isTopicAlreadyAdded(topic)) {
+            topics.remove(topic);
+        }
+        else{
+            System.out.println("Topic does not exist in the subject.");
+        }
     }
 }
