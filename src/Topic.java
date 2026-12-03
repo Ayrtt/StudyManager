@@ -2,20 +2,20 @@ public class Topic {
     private String name;
 
     public Topic(String name) {
-        this.name = validateAndNormalizeString(name);
+        this.name = validateAndTrimString(name);
     }
 
     public String getName() {
         return name;
     }
 
-    public void setName(String name){
-        this.name = validateAndNormalizeString(name);
+    void setName(String name){
+        this.name = validateAndTrimString(name);
     }
 
-    private String validateAndNormalizeString(String str) {
+    private String validateAndTrimString(String str) {
         if (str == null || str.trim().isEmpty()) {
-            throw new IllegalArgumentException("String cannot be null or blank.");
+            throw new IllegalArgumentException("Name cannot be null or blank.");
         }
         return str.trim();
     }

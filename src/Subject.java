@@ -11,6 +11,7 @@ public class Subject {
     public Subject(String name) {
         this.name = validateAndTrimString(name);
         this.topics = new ArrayList<>();
+        this.color = validateColor(null);
     }
 
     public String getName() {
@@ -65,17 +66,11 @@ public class Subject {
         return str.toLowerCase(Locale.ROOT);
     }
 
-    private boolean isTopicAlreadyAdded(Topic topic) {
-        for (Topic t : topics) {
-            if (stringToLowerCase(t.getName()).equals(stringToLowerCase(topic.getName()))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     public void addTopic(Topic topic) {
-        if (!isTopicAlreadyAdded(topic)) {
+        if (topic == null) {
+            throw new IllegalArgumentException("Topic to be added cannot be null.");
+        }
+        else if (getTopicByName(topic.getName()) == null) {
             topics.add(topic);
         }
     }
@@ -84,6 +79,20 @@ public class Subject {
         Topic topic = getTopicByName(topicName);
         if (topic != null) {
             topics.remove(topic);
+        }
+    }
+
+    public void renameTopic(String oldName, String newName) {
+        Topic topic = getTopicByName(oldName);
+        Topic newTopic = getTopicByName(newName);
+        if (topic == null) {            
+            throw new IllegalArgumentException("Topic with the old name does not exist.");
+        }
+        else if (newTopic != null && (topic != newTopic)) {
+            throw new IllegalArgumentException("Topic with the new name already exists.");
+        }
+        else {
+            topic.setName(newName);
         }
     }
 }
