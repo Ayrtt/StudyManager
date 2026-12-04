@@ -37,7 +37,7 @@ public class Subject {
         return null;
     }
 
-    public void setName(String name) {
+    void setName(String name) {
         this.name = validateAndTrimString(name);
     }
     
@@ -94,5 +94,10 @@ public class Subject {
         else {
             topic.setName(newName);
         }
+    }
+
+    @Override 
+    public String toString() {
+        return name;
     }
 }

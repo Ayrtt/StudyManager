@@ -1,20 +1,18 @@
 public class App {
     public static void main(String[] args) throws Exception {
-        Subject subject = new Subject("Mathematics");
+        StudyManager studyManager = new StudyManager();
+        Subject mathematics = new Subject("MaTheMatics  #");
+        Subject physics = new Subject("Physics");
 
-        Topic java = new Topic("Java");
-        Topic python = new Topic("Python");
-        subject.addTopic(java);
-        subject.addTopic(python);
+        studyManager.addSubject(mathematics);
+        studyManager.addSubject(physics);
 
         try {
-            subject.renameTopic("Java", "Python");
+            studyManager.renameSubject("Mathematics", "Physics");
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
-        subject.renameTopic("Java", "JAVA");
-        System.out.println(subject.getAllTopics());
-        subject.renameTopic("Java", "C++");
-        System.out.println(subject.getAllTopics());
+
+        System.out.println(studyManager.getAllSubjects());
     }
 }
